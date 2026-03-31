@@ -14,9 +14,17 @@ st.markdown("""
 *(주의: 이 서비스는 자막이 있는 YouTube 영상 및 Shorts에서만 동작합니다)*
 """)
 
-# 외부 공유를 하지 않고 혼자 쓰기 위해 API 키를 고정합니다. (비공개 저장소라서 안전합니다)
-api_key = "AIzaSyA6_jeh58JsKkMyX9cnKtCzoYMMMDURKqw"
-st.success("✅ 선생님 전용으로 API 키가 고정되어 인증을 자동으로 통과합니다.")
+# 실무 배포 환경의 정석(보안): 절대로 코드 안에 키를 적지 않고 클라우드 서버의 '비밀 저장소(Secrets)'에서 불러옵니다.
+try:
+    api_key = st.secrets.get("GEMINI_API_KEY", "")
+except FileNotFoundError:
+    api_key = ""
+
+if not api_key:
+    st.error("🚨 서버 비밀 저장소(Secrets)에 API 키가 설정되지 않았습니다. 관리자(Streamlit Cloud) 설정에서 1줄을 추가해주세요.")
+    st.stop()
+
+st.success("✅ 서버 보안 저장소에서 API 키가 자동으로 연결되어 인증을 패스합니다.")
 
 video_url = st.text_input("🔗 YouTube 링크 (일반 영상 혹은 Shorts)", placeholder="https://www.youtube.com/watch?v=...")
 
