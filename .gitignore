@@ -1,0 +1,11 @@
+# Streamlit 보안 키 파일 안올라가도록 설정 (보안 유지)
+.streamlit/secrets.toml
+
+# 파이썬 캐시 파일
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 생성된 임시 파일들
+output_presentation.pptx
