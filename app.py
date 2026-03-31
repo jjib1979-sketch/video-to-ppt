@@ -14,18 +14,9 @@ st.markdown("""
 *(주의: 이 서비스는 자막이 있는 YouTube 영상 및 Shorts에서만 동작합니다)*
 """)
 
-# API 키 보안 유지 및 자동 로드 (.streamlit/secrets.toml 파일 또는 환경변수에서 가져옴)
-try:
-    api_key = st.secrets.get("GEMINI_API_KEY", "")
-except FileNotFoundError:
-    api_key = ""
-
-# 사용자 입력 받기
-if not api_key or api_key == "여기에_키를_입력하세요":
-    st.warning("🔒 힌트: 보안 파일(`.streamlit/secrets.toml`)에 API 키를 저장하면 매번 입력할 필요가 없습니다.")
-    api_key = st.text_input("🔑 Google Gemini API Key", type="password", help="임시로 여기에 키를 입력할 수도 있습니다.")
-else:
-    st.success("✅ 시스템 내 안전한 보안 저장소에서 API 키가 자동으로 연결되었습니다.")
+# 외부 공유를 하지 않고 혼자 쓰기 위해 API 키를 고정합니다. (비공개 저장소라서 안전합니다)
+api_key = "AIzaSyA6_jeh58JsKkMyX9cnKtCzoYMMMDURKqw"
+st.success("✅ 선생님 전용으로 API 키가 고정되어 인증을 자동으로 통과합니다.")
 
 video_url = st.text_input("🔗 YouTube 링크 (일반 영상 혹은 Shorts)", placeholder="https://www.youtube.com/watch?v=...")
 
